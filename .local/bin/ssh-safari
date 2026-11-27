@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ -n ${SSH_SAFARI_ASKPASS:-} ]]; then
+  case "${1:-}" in
+    *safari@safari-fpga*[Pp]assword:*) exec secret-tool lookup service safari-fpga account safari ;;
+    *) exit 1 ;;
+  esac
+fi
+
+if [[ $# -lt 1 ]]; then
+  echo "Usage: ssh-safari <host> [command...]" >&2
+  exit 2
+fi
+
+SSH_SAFARI_ASKPASS=1 SSH_ASKPASS="$(realpath "$0")" SSH_ASKPASS_REQUIRE=force exec ssh \
+  -o PreferredAuthentications=password,keyboard-interactive \
+  -o PubkeyAuthentication=no \
+  -o NumberOfPasswordPrompts=1 \
+  -l safari "$@"
