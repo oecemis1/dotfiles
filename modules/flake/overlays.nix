@@ -8,5 +8,9 @@
       inherit (prev) lib stdenv kitty makeWrapper;
       gnome-terminal = prev.gnome-terminal;
     };
+
+    hyprland = prev.hyprland.overrideAttrs (old: {
+      patches = (old.patches or [ ]) ++ [ ../../pkgs/hyprland-vt-restore-frame.patch ];
+    });
   };
 }

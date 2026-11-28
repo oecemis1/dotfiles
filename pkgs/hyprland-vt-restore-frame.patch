@@ -1,0 +1,12 @@
+--- a/src/Compositor.cpp
++++ b/src/Compositor.cpp
+@@ -515,6 +515,9 @@
+ 
+                 for (auto const& m : State::monitorState()->monitors()) {
+                     m->m_activeMonitorRule = {}; // rules were lost
++                    // the rule reload runs from the render loop, which nothing else may wake after a VT restore
++                    m->m_damage.damageEntire();
++                    m->scheduleFrame(Aquamarine::IOutput::AQ_SCHEDULE_DAMAGE);
+                 }
+ 
+                 Config::monitorRuleMgr()->scheduleReload();
