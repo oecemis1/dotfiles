@@ -56,8 +56,14 @@ transfer_file() {
 
 send_home() {
   if [ -S "$PULL_SOCKET" ]; then
-    if printf '%s\0' "$@" | nc -N -U "$PULL_SOCKET"; then
+    local file members=()
+    for file in "$@"; do
+      members+=(-C "$(dirname "$file")" "./$(basename "$file")")
+    done
+    if tar -cf - "${members[@]}" | nc -N -U "$PULL_SOCKET"; then
       return 0
+    elif [ "${PIPESTATUS[1]}" -eq 0 ]; then
+      return 1
     fi
     echo "Nothing answers on $PULL_SOCKET (stale ssh forward), falling back to the terminal."
   fi
