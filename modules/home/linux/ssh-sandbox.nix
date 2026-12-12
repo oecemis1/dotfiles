@@ -3,21 +3,20 @@
   flake.modules.homeManager.linux =
     { pkgs, ... }:
     let
-      kittySsh = pkgs.callPackage ../../../pkgs/kitty-ssh.nix { };
+      sshSandbox = pkgs.callPackage ../../../pkgs/ssh-sandbox.nix { };
     in
     {
-      home.packages = [ kittySsh ];
+      home.packages = [ sshSandbox ];
 
       programs.bash.initExtra = ''
-        if [ "$TERM" = "xterm-kitty" ] && [ -n "''${WAYLAND_DISPLAY:-}" ] && [ -z "''${SSH_CONNECTION:-}" ]; then
+        if [ -z "''${SSH_CONNECTION:-}" ]; then
           ssh() {
-            local OPTIND=1 opt destination="" tty=auto
+            local OPTIND=1 opt destination="" sandbox=yes
             local -a args=("$@")
             while [ "$#" -gt 0 ]; do
               while getopts ':1246ab:c:e:fgi:kl:m:no:p:qstvxAB:CD:E:F:GI:J:KL:MNO:P:Q:R:S:TVw:W:XYy' opt; do
                 case "$opt" in
-                  t) tty=yes ;;
-                  f | G | N | n | O | Q | s | T | V | W | '?' | :) tty=no ;;
+                  D | F | f | G | L | M | N | O | Q | R | S | V | W | w | X | Y | '?' | :) sandbox=no ;;
                 esac
               done
               shift "$((OPTIND - 1))"
@@ -28,9 +27,9 @@
               destination=$1
               shift
             done
-            if [ -n "$destination" ] && [ -t 0 ] && [ -t 1 ] &&
-              { [ "$tty" = yes ] || { [ "$tty" = auto ] && [ "$#" -eq 0 ]; }; }; then
-              kitty-ssh "''${args[@]}" && exit
+            if [ "$sandbox" = yes ] && [ -n "$destination" ]; then
+              ssh-sandbox "''${args[@]}"
+              return
             fi
             command ssh "''${args[@]}"
           }
