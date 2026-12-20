@@ -9,7 +9,9 @@
       wallpaper = [
         {
           monitor = "*";
-          path = "${../../../../assets/wallpaper.jpg}";
+          path = "${../../../../assets}";
+          order = "random";
+          timeout = 86400;
         }
       ];
     };
