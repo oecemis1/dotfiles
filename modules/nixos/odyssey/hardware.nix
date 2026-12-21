@@ -22,6 +22,7 @@
         package = config.boot.kernelPackages.nvidiaPackages.stable;
         powerManagement.enable = true;
         powerManagement.finegrained = true;
+        dynamicBoost.enable = config.odyssey.hybridGraphics;
         nvidiaSettings = true;
       };
 
