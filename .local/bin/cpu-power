@@ -112,6 +112,19 @@ set_epp() {
     || echo "  FAIL cpu0 reads '$actual' (governor may pin EPP)"
 }
 
+active_profile() {
+  asusctl profile get 2>/dev/null | sed -n 's/^Active profile: //p'
+}
+
+set_profile() {
+  local profile=$1 actual
+  echo "ASUS platform profile=${profile}:"
+  asusctl profile set "$profile" >/dev/null 2>&1
+  actual=$(active_profile)
+  [ "$actual" = "$profile" ] && echo "  ok   asusctl profile = $profile" \
+    || echo "  FAIL asusctl profile: set '$profile' reads '${actual:-?}'"
+}
+
 read_w() { awk '{printf "%d", $1/1000000}' "$1" 2>/dev/null || echo "?"; }
 
 cmd_status() {
@@ -188,9 +201,25 @@ cmd_full() {
   apply full 45 85 0 100 1 95 performance 0
 }
 
+cmd_run() {
+  [ $# -gt 0 ] || { echo "usage: cpu-power run <command> [args...]" >&2; exit 2; }
+  RUN_PREV_PROFILE=$(active_profile)
+  if [ -n "$RUN_PREV_PROFILE" ] && [ "$RUN_PREV_PROFILE" != Performance ]; then
+    trap 'echo; set_profile "$RUN_PREV_PROFILE"' EXIT
+    trap 'exit 129' HUP
+    trap 'exit 130' INT
+    trap 'exit 143' TERM
+  fi
+  set_profile Performance
+  echo
+  "$@"
+  exit $?
+}
+
 cmd_help() {
   cat <<'EOF'
 usage: cpu-power {status|ultralow|battery|load|balanced|high|full|help}
+       cpu-power run <command> [args...]
 
 Writes Intel RAPL (MSR + MMIO), ASUS PPT (spl/sppt/fppt), the intel_pstate HWP
 cap (max_perf_pct), the per-CPU EPP, the ASUS thermal policy, and the TCC
@@ -206,7 +235,14 @@ when TLP re-applies on an AC change.
   balanced  [sudo]    28W   45W    100%    balance_performance  balanced     95C
   high      [sudo]    40W   70W    100%    performance          performance  85C
   full      [sudo]    45W   85W    100%    performance          performance  95C
+  run <cmd>           ASUS Performance profile while <cmd> runs, then restore
   help                this
+
+`run` wraps a long job such as a rebuild: it switches the ASUS platform
+profile to Performance through asusctl (no sudo needed; the firmware Balanced
+profile caps the CPU at ~20W), runs the command as you, and restores the
+previous profile when the command exits or is interrupted. It only changes the
+profile, e.g. `cpu-power run nixos-rebuild build --flake .#odyssey`.
 
 `full` is the max-power compile mode: it overrides TLP's battery HWP cap and
 EPP, so it works on battery but draws heavily and runs hot. PL1 is capped at
@@ -232,6 +268,7 @@ case "${1:-status}" in
   load|l|thermal)        cmd_load ;;
   high|h|hi)             cmd_high ;;
   full|f|max)            cmd_full ;;
+  run|rebuild|r)         shift; cmd_run "$@" ;;
   help|-h|--help)        cmd_help ;;
   *) echo "unknown subcommand: ${1:-}" >&2; cmd_help >&2; exit 2 ;;
 esac
