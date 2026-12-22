@@ -53,6 +53,15 @@
           menubar.chromium {
             background-color: @headerbar_bg_color;
           }
+
+          headerbar.chromium label.title,
+          menubar.chromium label.title {
+            color: mix(@headerbar_fg_color, @headerbar_bg_color, 0.35);
+          }
+
+          window.background.chromium {
+            background-color: ${colors.surface0};
+          }
         '';
 
       colorSchemeTheme = pkgs.linkFarm "color-scheme-gtk-theme" {
