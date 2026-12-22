@@ -1,8 +1,8 @@
 # Central color-scheme switch. Flip `colorScheme.flavor` below (or set it from
 # a host module) and rebuild to retheme waybar, swaync, hyprland, quickshell,
-# kitty, tmux, neovim and yazi in one go. Every palette stays in the repo
-# permanently: kitty keeps dracula.conf/mocha.conf/vesper.conf, yazi keeps its
-# vendored flavors.
+# kitty, tmux, neovim, yazi and GTK apps in one go. Every palette stays in the
+# repo permanently: kitty keeps dracula.conf/mocha.conf/vesper.conf, yazi keeps
+# its vendored flavors.
 { self, ... }:
 {
   flake.modules.homeManager.cli =

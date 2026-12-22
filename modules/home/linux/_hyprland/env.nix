@@ -32,7 +32,7 @@ in
     ))
 
     # GTK Theme Configuration
-    (env "GTK_THEME" "Adwaita:dark")
+    (env "GTK_THEME" config.gtk.theme.name)
     (env "GTK_APPLICATION_PREFER_DARK_THEME" "1")
     (env "GTK_USE_PORTAL" "1")
 
