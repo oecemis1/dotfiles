@@ -788,6 +788,14 @@ in
           };
           float = true;
         }
+
+        # controller input never reaches the compositor's idle timer
+        {
+          match = {
+            class = "^(vodka.exe)$";
+          };
+          idle_inhibit = "focus";
+        }
       ];
 
       layer_rule =
