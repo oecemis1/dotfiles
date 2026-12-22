@@ -889,8 +889,8 @@ in
         (bindFlags "XF86AudioMicMute" (dsp.exec "swayosd-client --input-volume mute-toggle") {
           locked = true;
         })
-        (bindFlags "XF86MonBrightnessUp" (dsp.exec "swayosd-client --brightness +10") { locked = true; })
-        (bindFlags "XF86MonBrightnessDown" (dsp.exec "swayosd-client --brightness -10") { locked = true; })
+        (bindFlags "XF86MonBrightnessUp" (dsp.exec "swayosd-client --device intel_backlight --brightness +10") { locked = true; })
+        (bindFlags "XF86MonBrightnessDown" (dsp.exec "swayosd-client --device intel_backlight --brightness -10") { locked = true; })
         (bindFlags "XF86AudioNext" (dsp.exec "playerctl next") { locked = true; })
         (bindFlags "XF86AudioPause" (dsp.exec "playerctl play-pause") { locked = true; })
         (bindFlags "XF86AudioPlay" (dsp.exec "playerctl play-pause") { locked = true; })

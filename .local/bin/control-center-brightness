@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+readonly device=intel_backlight
+
 case ${1:-} in
 get)
-	current=$(brightnessctl get)
-	maximum=$(brightnessctl max)
+	current=$(brightnessctl --device="$device" get)
+	maximum=$(brightnessctl --device="$device" max)
 	((maximum > 0))
 	value=$((current * 100 / maximum))
 	((value < 1)) && value=1
@@ -15,7 +17,7 @@ set)
 	[[ ${2:-} =~ ^[0-9]+$ ]] || exit 2
 	value=$2
 	((value >= 1 && value <= 100)) || exit 2
-	brightnessctl set "${2}%" >/dev/null
+	brightnessctl --device="$device" set "${2}%" >/dev/null
 	;;
 *)
 	printf 'usage: control-center-brightness get|set PERCENT\n' >&2
