@@ -31,7 +31,8 @@
         (pkgs.callPackage ../../../pkgs/google-patent-cli.nix { })
 
         cmake
-        texliveMedium
+        (texliveMedium.withPackages (ps: with ps; [ ieeetran tcolorbox todonotes multirow glossaries glossaries-extra dejavu ]))
+        zathura
 
         # Helix language servers / formatters
         bash-language-server
