@@ -125,10 +125,12 @@ command = "texlab"
 cleanArtifacts = true
 
 [language-server.texlab.config.texlab.build]
-args = ["-shell-escape", "-pdf", "-interaction=nonstopmode", "-synctex=1", "%f"]
+args = ["-shell-escape", "-pdf", "-interaction=nonstopmode", "-synctex=1", "-outdir=build", "%f"]
 onSave = true
-forwardSearchAfter = true
-
+forwardSearchAfter = false
+auxDirectory = "build"
+logDirectory = "build"
+pdfDirectory = "build"
 
 [language-server.texlab.config.texlab.chktex]
 onEdit = true
