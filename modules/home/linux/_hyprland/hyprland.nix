@@ -392,6 +392,7 @@ in
           mouse_move_enables_dpms = false;
           key_press_enables_dpms = true;
           focus_on_activate = true;
+          allow_session_lock_restore = true;
         };
       };
 
@@ -839,7 +840,7 @@ in
       bind = [
         (bind "SUPER + Q" dsp.close)
         (bind "CTRL + ALT + Escape" dsp.exit)
-        (bind "SUPER + Escape" (dsp.exec "hyprlock"))
+        (bind "SUPER + Escape" (dsp.exec "systemctl --user start hyprlock.service"))
         (bind "SUPER + B" (dsp.exec "pkill waybar || waybar"))
         (bind "SUPER + Tab" dsp.focusLast)
 

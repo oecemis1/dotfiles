@@ -4,6 +4,9 @@
   lib,
   ...
 }:
+let
+  lock = "systemctl --user start hyprlock.service";
+in
 {
   services.hypridle = {
     enable = true;
@@ -11,7 +14,7 @@
     settings = {
       # hyprctl dispatch takes lua syntax since hyprland 0.56
       general = {
-        lock_cmd = "pidof hyprlock || hyprlock";
+        lock_cmd = lock;
         before_sleep_cmd = "loginctl lock-session";
         after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"enable\" })'";
       };
@@ -19,7 +22,7 @@
       listener = [
         {
           timeout = 300;
-          on-timeout = "pidof hyprlock || hyprlock";
+          on-timeout = lock;
         }
         {
           timeout = 301;
