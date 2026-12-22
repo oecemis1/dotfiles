@@ -14,6 +14,7 @@
         ./_hyprland/hyprlock.nix
         ./_hyprland/hypridle.nix
         ./_hyprland/hyprpaper.nix
+        ./_hyprland/chrome-wallpaper.nix
         ./_hyprland/quickshell.nix
       ];
 
