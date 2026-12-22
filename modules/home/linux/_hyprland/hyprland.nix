@@ -69,6 +69,17 @@ let
       flags
     ];
   };
+  # hardware keys belong to this machine: active on the lockscreen and
+  # in every submap
+  hardwareBind =
+    keys: dispatcher: flags:
+    bindFlags keys dispatcher (
+      {
+        locked = true;
+        submap_universal = true;
+      }
+      // flags
+    );
 
   # SUPER+1..0 focus / SUPER+SHIFT+1..0 move (workspace 10 on key 0)
   workspaceBinds = lib.concatMap (
@@ -883,29 +894,23 @@ in
         (bindFlags "SUPER + SUPER_L" (dsp.exec launcher) { release = true; })
         (bindFlags "SUPER + SUPER_R" (dsp.exec launcher) { release = true; })
 
-        # Media/brightness keys, active on the lockscreen too (was bindel/bindl)
-        (bindFlags "XF86AudioRaiseVolume" (dsp.exec "swayosd-client --output-volume +5") {
-          locked = true;
+        # Media/brightness keys and the lid (was bindel/bindl)
+        (hardwareBind "XF86AudioRaiseVolume" (dsp.exec "swayosd-client --output-volume +5") {
           repeating = true;
         })
-        (bindFlags "XF86AudioLowerVolume" (dsp.exec "swayosd-client --output-volume -5") {
-          locked = true;
+        (hardwareBind "XF86AudioLowerVolume" (dsp.exec "swayosd-client --output-volume -5") {
           repeating = true;
         })
-        (bindFlags "XF86AudioMute" (dsp.exec "swayosd-client --output-volume mute-toggle") {
-          locked = true;
-        })
-        (bindFlags "XF86AudioMicMute" (dsp.exec "swayosd-client --input-volume mute-toggle") {
-          locked = true;
-        })
-        (bindFlags "XF86MonBrightnessUp" (dsp.exec "swayosd-client --device intel_backlight --brightness +10") { locked = true; })
-        (bindFlags "XF86MonBrightnessDown" (dsp.exec "swayosd-client --device intel_backlight --brightness -10") { locked = true; })
-        (bindFlags "XF86AudioNext" (dsp.exec "playerctl next") { locked = true; })
-        (bindFlags "XF86AudioPause" (dsp.exec "playerctl play-pause") { locked = true; })
-        (bindFlags "XF86AudioPlay" (dsp.exec "playerctl play-pause") { locked = true; })
-        (bindFlags "XF86AudioPrev" (dsp.exec "playerctl previous") { locked = true; })
-        (bindFlags "switch:on:Lid Switch" (dsp.dpms "disable") { locked = true; })
-        (bindFlags "switch:off:Lid Switch" (dsp.dpms "enable") { locked = true; })
+        (hardwareBind "XF86AudioMute" (dsp.exec "swayosd-client --output-volume mute-toggle") { })
+        (hardwareBind "XF86AudioMicMute" (dsp.exec "swayosd-client --input-volume mute-toggle") { })
+        (hardwareBind "XF86MonBrightnessUp" (dsp.exec "swayosd-client --device intel_backlight --brightness +10") { })
+        (hardwareBind "XF86MonBrightnessDown" (dsp.exec "swayosd-client --device intel_backlight --brightness -10") { })
+        (hardwareBind "XF86AudioNext" (dsp.exec "playerctl next") { })
+        (hardwareBind "XF86AudioPause" (dsp.exec "playerctl play-pause") { })
+        (hardwareBind "XF86AudioPlay" (dsp.exec "playerctl play-pause") { })
+        (hardwareBind "XF86AudioPrev" (dsp.exec "playerctl previous") { })
+        (hardwareBind "switch:on:Lid Switch" (dsp.dpms "disable") { })
+        (hardwareBind "switch:off:Lid Switch" (dsp.dpms "enable") { })
 
         # Mouse move/resize (was bindm)
         (bindFlags "SUPER + mouse:272" dsp.drag { mouse = true; })
