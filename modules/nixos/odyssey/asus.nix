@@ -1,7 +1,7 @@
 { ... }:
 {
   flake.modules.nixos.odyssey =
-    { config, lib, ... }:
+    { config, lib, pkgs, ... }:
     {
       options.odyssey.hybridGraphics = lib.mkOption {
         type = lib.types.bool;
@@ -28,10 +28,20 @@
         # in Hybrid mode this breaks the D3cold->D0 wake, leaving nvidia-smi with no devices.
         boot.kernelParams = lib.mkIf (!config.odyssey.hybridGraphics) [ "pcie_port_pm=off" ];
 
-        # Default boot is Integrated (dGPU rail off, coolest/quietest); pick this
-        # entry in GRUB when the 5070 Ti is needed. Integrated -> Hybrid needs a
-        # FULL SHUTDOWN (not a warm reboot), or the dGPU stays stuck in D3cold.
         specialisation.hybrid-graphics.configuration.odyssey.hybridGraphics = true;
+
+        systemd.services.enable-dgpu-on-shutdown = lib.mkIf (!config.odyssey.hybridGraphics) {
+          description = "Clear dgpu_disable so the next boot can use the dGPU";
+          after = [ "supergfxd.service" ];
+          before = [ "shutdown.target" ];
+          wantedBy = [ "shutdown.target" ];
+          unitConfig.DefaultDependencies = false;
+          serviceConfig = {
+            Type = "oneshot";
+            ExecStart = "${pkgs.bash}/bin/bash -c 'echo 0 > /sys/devices/platform/asus-nb-wmi/dgpu_disable'";
+            TimeoutStartSec = 30;
+          };
+        };
 
         services.asusd = {
           enable = true;
