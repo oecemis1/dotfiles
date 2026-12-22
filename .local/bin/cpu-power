@@ -31,8 +31,12 @@ ASUS=/sys/devices/platform/asus-nb-wmi
 PSTATE=/sys/devices/system/cpu/intel_pstate
 PROC_THERMAL=/sys/bus/pci/devices/0000:00:04.0
 TJMAX=105
+SETTLE_POLL=0.5
+SETTLE_QUIET_POLLS=10
+SETTLE_MAX_POLLS=40
 
 ORIG_ARGS=("$@")
+declare -A APPLIED=()
 
 need_root() {
   [ "$(id -u)" -eq 0 ] || exec sudo -E "$0" "${ORIG_ARGS[@]}"
@@ -43,7 +47,12 @@ write_to() {
   [ -e "$path" ] || { echo "  skip $path"; return 0; }
   if printf '%s\n' "$val" >"$path" 2>/dev/null; then
     actual=$(cat "$path" 2>/dev/null)
-    [ "$actual" = "$val" ] && echo "  ok   $path = $val" || echo "  FAIL $path: wrote '$val' reads '$actual'"
+    if [ "$actual" = "$val" ]; then
+      APPLIED[$path]=$val
+      echo "  ok   $path = $val"
+    else
+      echo "  FAIL $path: wrote '$val' reads '$actual'"
+    fi
   else
     echo "  FAIL $path: write rejected"
   fi
@@ -93,6 +102,28 @@ set_tcc() {
   local ceiling=$1
   echo "TCC throttle at ${ceiling}C (offset $((TJMAX - ceiling))):"
   write_to "$PROC_THERMAL/tcc_offset_degree_celsius" "$((TJMAX - ceiling))"
+}
+
+# Switching the thermal policy can make the firmware reload its own limits (TCC
+# 95C, MMIO 35W/85W) after ours were written, with no completion signal. Poll
+# until every applied value has held for a quiet period, restoring any that move.
+settle() {
+  local path actual poll quiet=0
+  echo "Waiting for limits to settle:"
+  for ((poll = 1; poll <= SETTLE_MAX_POLLS; poll++)); do
+    sleep "$SETTLE_POLL"
+    quiet=$((quiet + 1))
+    for path in "${!APPLIED[@]}"; do
+      actual=$(cat "$path" 2>/dev/null)
+      [ "$actual" = "${APPLIED[$path]}" ] && continue
+      echo "  reset to '$actual' at poll $poll, restoring:"
+      write_to "$path" "${APPLIED[$path]}"
+      quiet=0
+    done
+    [ "$quiet" -ge "$SETTLE_QUIET_POLLS" ] && { echo "  ok   limits held"; return 0; }
+  done
+  echo "  FAIL limits keep being overwritten"
+  return 1
 }
 
 # Per-CPU energy-performance preference. TLP pins this to "power" on battery,
@@ -161,8 +192,11 @@ apply() {
   set_ppt  "$pl1" "$pl2" "$fppt"
   set_hwp  "$maxpct" "$noturbo"
   set_epp  "$epp"
+  settle
+  local settled=$?
   echo
   cmd_status
+  return "$settled"
 }
 
 # 285H base TDP 28W, silicon PL2 ceiling ~115W — BUT this chassis can only
