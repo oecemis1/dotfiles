@@ -1,0 +1,180 @@
+# vim:fileencoding=utf-8:foldmethod=marker
+# Vesper palette by Rauno Freiberg (MIT): https://github.com/raunofreiberg/vesper
+# tmtheme.xml is converted from the upstream VS Code tokenColors.
+
+# : Manager {{{
+
+[mgr]
+cwd = { fg = "#ffc799" }
+
+# Find
+find_keyword  = { fg = "#ffc799", bold = true, italic = true, underline = true }
+find_position = { fg = "#99ffe4", bg = "reset", bold = true, italic = true }
+
+# Marker
+marker_copied   = { fg = "#99ffe4", bg = "#99ffe4" }
+marker_cut      = { fg = "#ff8080", bg = "#ff8080" }
+marker_marked   = { fg = "#a0a0a0", bg = "#a0a0a0" }
+marker_selected = { fg = "#ffc799", bg = "#ffc799" }
+
+# Count
+count_copied   = { fg = "#101010", bg = "#99ffe4" }
+count_cut      = { fg = "#101010", bg = "#ff8080" }
+count_selected = { fg = "#101010", bg = "#ffc799" }
+
+# Border
+border_symbol = "│"
+border_style  = { fg = "#505050" }
+
+# : }}}
+
+
+# : Tabs {{{
+
+[tabs]
+active   = { fg = "#101010", bg = "#ffc799", bold = true }
+inactive = { fg = "#ffc799", bg = "#232323" }
+
+# : }}}
+
+
+# : Mode {{{
+
+[mode]
+normal_main = { fg = "#101010", bg = "#ffc799", bold = true }
+normal_alt  = { fg = "#ffc799", bg = "#232323" }
+
+# Select mode
+select_main = { fg = "#101010", bg = "#99ffe4", bold = true }
+select_alt  = { fg = "#99ffe4", bg = "#232323" }
+
+# Unset mode
+unset_main = { fg = "#101010", bg = "#ff8080", bold = true }
+unset_alt  = { fg = "#ff8080", bg = "#232323" }
+
+# : }}}
+
+
+# : Status bar {{{
+
+[status]
+# Permissions
+perm_sep   = { fg = "#505050" }
+perm_type  = { fg = "#ffc799" }
+perm_read  = { fg = "#ffc799" }
+perm_write = { fg = "#ff8080" }
+perm_exec  = { fg = "#99ffe4" }
+
+# Progress
+progress_label  = { fg = "#ffffff", bold = true }
+progress_normal = { fg = "#99ffe4", bg = "#343434" }
+progress_error  = { fg = "#ffc799", bg = "#ff8080" }
+
+# : }}}
+
+
+# : Pick {{{
+
+[pick]
+border   = { fg = "#ffc799" }
+active   = { fg = "#99ffe4", bold = true }
+inactive = {}
+
+# : }}}
+
+
+# : Input {{{
+
+[input]
+border   = { fg = "#ffc799" }
+title    = {}
+value    = {}
+selected = { reversed = true }
+
+# : }}}
+
+
+# : Completion {{{
+
+[cmp]
+border = { fg = "#ffc799" }
+
+# : }}}
+
+
+# : Tasks {{{
+
+[tasks]
+border  = { fg = "#ffc799" }
+title   = {}
+hovered = { fg = "#99ffe4", bold = true }
+
+# : }}}
+
+
+# : Which {{{
+
+[which]
+border          = { fg = "#ffc799" }
+cand            = { fg = "#99ffe4" }
+rest            = { fg = "#a0a0a0" }
+desc            = { fg = "#ffc799" }
+separator       = "  "
+separator_style = { fg = "#505050" }
+
+# : }}}
+
+
+# : Help {{{
+
+[help]
+on      = { fg = "#99ffe4" }
+run     = { fg = "#ffc799" }
+hovered = { reversed = true, bold = true }
+footer  = { fg = "#101010", bg = "#ffffff" }
+
+# : }}}
+
+
+# : Spotter {{{
+
+[spot]
+border   = { fg = "#ffc799" }
+title    = { fg = "#ffc799" }
+tbl_col  = { fg = "#99ffe4" }
+tbl_cell = { fg = "#ffc799", bg = "#343434" }
+
+# : }}}
+
+
+# : Notification {{{
+
+[notify]
+title_info  = { fg = "#99ffe4" }
+title_warn  = { fg = "#ffc799" }
+title_error = { fg = "#ff8080" }
+
+# : }}}
+
+
+# : File-specific styles {{{
+
+[filetype]
+
+rules = [
+	# Image
+	{ mime = "**/image/*", fg = "#99ffe4" },
+	# Media
+	{ mime = "**/{audio,video}/*", fg = "#ffc799" },
+	# Archive
+	{ mime = "**/application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#ff8080" },
+	# Document
+	{ mime = "**/application/{pdf,doc,rtf}", fg = "#ffcfa8" },
+	# Virtual file system
+	{ mime = "vfs/{absent,stale}", fg = "#505050" },
+	# Fallback
+	{ url = "*", fg = "#ffffff" },
+	{ url = "*/", fg = "#ffc799" },
+]
+
+# : }}}

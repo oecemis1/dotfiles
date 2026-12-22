@@ -1,0 +1,85 @@
+# Vesper palette by Rauno Freiberg (MIT): https://github.com/raunofreiberg/vesper
+
+# Main background, empty for terminal default, need to be empty if you want transparent background
+theme[main_bg]="#101010"
+
+# Main text color
+theme[main_fg]="#c8c8c8"
+
+# Title color for boxes
+theme[title]="#c8c8c8"
+
+# Highlight color for keyboard shortcuts
+theme[hi_fg]="#ffc799"
+
+# Background color of selected item in processes box
+theme[selected_bg]="#232323"
+
+# Foreground color of selected item in processes box
+theme[selected_fg]="#ffc799"
+
+# Color of inactive/disabled text
+theme[inactive_fg]="#505050"
+
+# Color of text appearing on top of graphs, i.e uptime and current network graph scaling
+theme[graph_text]="#8b8b8b"
+
+# Background color of the percentage meters
+theme[meter_bg]="#232323"
+
+# Misc colors for processes box including mini cpu graphs, details memory graph and details status text
+theme[proc_misc]="#8b8b8b"
+
+# CPU, Memory, Network, Proc box outline colors
+theme[cpu_box]="#505050"
+theme[mem_box]="#505050"
+theme[net_box]="#505050"
+theme[proc_box]="#505050"
+
+# Box divider line and small boxes line color
+theme[div_line]="#343434"
+
+# Temperature graph color (Mint -> Peach -> Red)
+theme[temp_start]="#99ffe4"
+theme[temp_mid]="#ffc799"
+theme[temp_end]="#ff8080"
+
+# CPU graph colors (Mint -> Peach -> Red)
+theme[cpu_start]="#99ffe4"
+theme[cpu_mid]="#ffc799"
+theme[cpu_end]="#ff8080"
+
+# Mem/Disk free meter (Gray)
+theme[free_start]="#505050"
+theme[free_mid]="#7e7e7e"
+theme[free_end]="#a0a0a0"
+
+# Mem/Disk cached meter (Gray -> White)
+theme[cached_start]="#7e7e7e"
+theme[cached_mid]="#a0a0a0"
+theme[cached_end]="#ffffff"
+
+# Mem/Disk available meter (Mint)
+theme[available_start]="#99ffe4"
+theme[available_mid]="#99ffe4"
+theme[available_end]="#99ffe4"
+
+# Mem/Disk used meter (Peach -> Red)
+theme[used_start]="#ffc799"
+theme[used_mid]="#ffc799"
+theme[used_end]="#ff8080"
+
+# Download graph colors (Peach)
+theme[download_start]="#ffcfa8"
+theme[download_mid]="#ffc799"
+theme[download_end]="#ffc799"
+
+# Upload graph colors (Mint)
+theme[upload_start]="#99ffe4"
+theme[upload_mid]="#99ffe4"
+theme[upload_end]="#99ffe4"
+
+# Process box color gradient for threads, mem and cpu usage (Gray -> Peach -> Red)
+theme[process_start]="#a0a0a0"
+theme[process_mid]="#ffc799"
+theme[process_end]="#ff8080"

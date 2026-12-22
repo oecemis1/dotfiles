@@ -1,7 +1,8 @@
 # Central color-scheme switch. Flip `colorScheme.flavor` below (or set it from
-# a host module) and rebuild to retheme waybar, swaync, hyprland, kitty,
-# tmux, neovim and yazi in one go. Both palettes stay in the repo permanently:
-# kitty keeps dracula.conf/mocha.conf, yazi keeps its vendored flavors.
+# a host module) and rebuild to retheme waybar, swaync, hyprland, quickshell,
+# kitty, tmux, neovim and yazi in one go. Every palette stays in the repo
+# permanently: kitty keeps dracula.conf/mocha.conf/vesper.conf, yazi keeps its
+# vendored flavors.
 { self, ... }:
 {
   flake.modules.homeManager.cli =
@@ -13,8 +14,8 @@
     }:
     let
       # Semantic palette: consumers use roles, not theme-specific color names.
-      # accent is the primary (Dracula purple / Mocha maroon),
-      # accent2 the secondary (Dracula cyan / Mocha peach).
+      # accent is the primary (Dracula purple / Mocha maroon / Vesper peach),
+      # accent2 the secondary (Dracula cyan / Mocha peach / Vesper mint).
       palettes = {
         catppuccin-mocha = {
           crust = "#11111b";
@@ -50,23 +51,46 @@
           orange = "#ffb86c";
           pink = "#ff79c6";
         };
+        # Vesper only has peach, mint and red besides grays, so roles share
+        # them; orange is the theme's one vivid orange (#ff7300).
+        vesper = {
+          crust = "#000000";
+          base = "#101010";
+          surface0 = "#232323";
+          surface1 = "#343434";
+          overlay = "#7e7e7e";
+          text = "#c8c8c8";
+          accent = "#ffc799";
+          accent2 = "#99ffe4";
+          urgent = "#ff8080";
+          red = "#ff8080";
+          green = "#99ffe4";
+          teal = "#99ffe4";
+          yellow = "#ffc799";
+          orange = "#ff7300";
+          pink = "#ffcfa8";
+        };
       };
 
       kittyThemes = {
         catppuccin-mocha = "mocha.conf";
         dracula = "dracula.conf";
+        vesper = "vesper.conf";
       };
 
-      # mytheme is the hand-tuned theme that inherits builtin dracula.
+      # mytheme is the hand-tuned theme that inherits builtin dracula; vesper
+      # is vendored because helix 25.07's builtin one has unparsable colors.
       helixThemes = {
         catppuccin-mocha = "catppuccin_mocha";
         dracula = "mytheme";
+        vesper = "vesper";
       };
 
-      # dracula ships with btop; catppuccin_mocha is vendored in the repo.
+      # dracula ships with btop; catppuccin_mocha and vesper are in the repo.
       btopThemes = {
         catppuccin-mocha = "${self}/.config/btop/themes/catppuccin_mocha.theme";
         dracula = "${pkgs.btop}/share/btop/themes/dracula.theme";
+        vesper = "${self}/.config/btop/themes/vesper.theme";
       };
 
       colors = config.colorScheme.colors;
@@ -95,7 +119,7 @@
       options.colorScheme = {
         flavor = lib.mkOption {
           type = lib.types.enum (builtins.attrNames palettes);
-          default = "catppuccin-mocha";
+          default = "vesper";
           description = "Color scheme applied across the desktop and terminal apps.";
         };
         colors = lib.mkOption {
