@@ -1,19 +1,21 @@
 import QtQuick
 
 QtObject {
-    readonly property color accent: "#eba0ac"
+    readonly property ColorScheme colorScheme: ColorScheme {}
+
+    readonly property color accent: colorScheme.accent
     readonly property color text: "#f8f9ff"
-    readonly property color secondaryText: "#cdd6f4"
-    readonly property color danger: "#f38ba8"
+    readonly property color secondaryText: colorScheme.text
+    readonly property color danger: colorScheme.red
 
     readonly property color sheet: "#50000000"
     readonly property color sheetBorder: "transparent"
-    readonly property color control: "#14eba0ac"
+    readonly property color control: Qt.alpha(accent, 0x14 / 255)
     readonly property color controlBorder: "transparent"
-    readonly property color controlHover: "#4011111b"
-    readonly property color controlActive: "#7aeba0ac"
-    readonly property color controlActiveHover: "#ffeba0ac"
-    readonly property color footer: "#0feba0ac"
+    readonly property color controlHover: Qt.alpha(colorScheme.crust, 0x40 / 255)
+    readonly property color controlActive: Qt.alpha(accent, 0x7a / 255)
+    readonly property color controlActiveHover: accent
+    readonly property color footer: Qt.alpha(accent, 0x0f / 255)
     readonly property color sliderTrack: "#2effffff"
     readonly property color sliderActive: "#f2f8f9ff"
     readonly property color sliderThumb: "#fff8f9ff"

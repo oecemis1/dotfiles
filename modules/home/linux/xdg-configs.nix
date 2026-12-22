@@ -15,6 +15,18 @@
       xdg.configFile = {
         quickshell = immutable "quickshell";
 
+        # Theme.qml derives its colors from this palette.
+        "quickshell/ColorScheme.qml".text = ''
+          import QtQuick
+
+          QtObject {
+              readonly property color accent: "${colors.accent}"
+              readonly property color text: "${colors.text}"
+              readonly property color red: "${colors.red}"
+              readonly property color crust: "${colors.crust}"
+          }
+        '';
+
         # tofi's config does `include = .../current-theme`.
         "tofi/current-theme".text = ''
           background-color = ${colors.base}
