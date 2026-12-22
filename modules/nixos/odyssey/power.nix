@@ -1,7 +1,7 @@
 { ... }:
 {
   flake.modules.nixos.odyssey =
-    { ... }:
+    { config, lib, ... }:
     {
       powerManagement = {
         enable = true;
@@ -37,6 +37,8 @@
 
           PLATFORM_PROFILE_ON_AC = "quiet";
           PLATFORM_PROFILE_ON_BAT = "quiet";
+
+          RUNTIME_PM_ENABLE = lib.mkIf config.odyssey.hybridGraphics "00:01.0 01:00.1";
 
           # Battery care settings
           START_CHARGE_THRESH_BAT0 = 70;
