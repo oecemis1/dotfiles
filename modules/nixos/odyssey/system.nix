@@ -19,7 +19,10 @@
 
       systemd.user.services.tmux.serviceConfig.TimeoutStopSec = "5s";
 
-      environment.systemPackages = [ pkgs.linuxPackages.turbostat ];
+      environment.systemPackages = [
+        pkgs.linuxPackages.turbostat
+        pkgs.umu-launcher
+      ];
 
       fonts.packages = [
         (pkgs.stdenv.mkDerivation {
