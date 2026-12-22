@@ -68,6 +68,7 @@
 
       gtk = {
         enable = true;
+        colorScheme = "dark";
         theme = {
           package = colorSchemeTheme;
           name = themeName;
@@ -80,12 +81,6 @@
           package = pkgs.dracula-theme;
           name = "Dracula-cursors";
           size = 25;
-        };
-        gtk4.extraConfig = {
-          gtk-application-prefer-dark-theme = true;
-        };
-        gtk3.extraConfig = {
-          gtk-application-prefer-dark-theme = true;
         };
       };
 
